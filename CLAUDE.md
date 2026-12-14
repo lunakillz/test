@@ -1,7 +1,7 @@
 # bakerydemo — 2022년에 멈춘 Wagtail 사이트를 현행으로 올린다
 
 ## 목표
-- Wagtail 8.1 · Django 6 · Python 3.12로 **한 번에** 올린다. 지금은 Wagtail 2.16.3 · Django 4.0.10 · Python 3.10.22(원본 `.venv`).
+- Wagtail 8.1 · Django 6 · Python 3.12로 **한 번에** 올린다. 올리기 전(2022 원본, `.venv`)은 Wagtail 2.16.3 · Django 4.0.10 · Python 3.10.22.
 - 지킬 것: `notes/request.md`(유지할 기능 여덟 줄)와 `notes/keep.md`(화면에서 확인한 체크리스트). 유저 화면 · 외부 연동 API(`/api/v2/pages/`) · DB 데이터가 그대로여야 한다.
 - 범위 밖: 관리 화면(`/admin/`).
 - 기록: `notes/gap.md`(차이 분석) · `notes/problems.md`(풀 문제 P1~P7) · `harness/CONTRACT.md`(검증 기준) · 판단은 `notes/decisions.md`에 까닭과 함께 한 줄씩.
@@ -9,13 +9,13 @@
 ## 실행 명령 (Windows PowerShell, 이 폴더에서. 가상환경은 활성화하지 않고 경로로 부른다)
 | 하는 일 | 명령 |
 |---|---|
-| 원본 앱 Python | `.\.venv\Scripts\python.exe` (3.10.22 · 원본 — **고치지 않는다**) |
-| 올린 앱 Python | `.\.venv312\Scripts\python.exe` (올리는 동안 새로 만드는 3.12 가상환경) |
+| 앱 Python (올린 뒤) | `.\.venv312\Scripts\python.exe` (3.12.16 · Wagtail 8.1.1 · Django 6.0.11) |
+| 원본 Python | `.\.venv\Scripts\python.exe` (3.10.22 · 2022 원본 — **고치지 않는다**) |
 | 서버 | `<python> manage.py runserver 8040` |
 | 테스트 | `<python> manage.py test` |
 | 점검 | `<python> manage.py check` · `<python> manage.py makemigrations --check --dry-run` |
 | 판 확인 | `<python> -m pip show wagtail django` |
-- 올린 뒤에는 이 표의 「앱 Python」을 `.venv312`로 쓴다. 실제 DB는 `bakerydemodb`(git이 무시한다). 올리기 전 `..\bakerydemodb.before`에 복사해 둔다.
+- 실제 DB는 `bakerydemodb`(git이 무시한다). 올리기 전 `..\bakerydemodb.before`에 복사해 둔다.
 - 답과 보고는 한국어.
 
 ## 폴더 규칙
