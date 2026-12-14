@@ -11,3 +11,9 @@
 - 테스트의 옛 임포트 한 줄(`tests/test_features.py:15` → `from wagtail.models import Page, Site`)은 고쳐도 된다. 기대값은 아니고 경로뿐이다.
 - 검색 `bread`는 새 동작(빵 `Black bread` + 블로그 4, `Bagel` 없음)을 받아들인다. 원본이 `Bagel`을 낸 까닭은 확인하지 못했다. 테스트 `test_05_search_bread`의 `'Bagel Bread'` 기대를 뺀다.
 - 위 두 수정은 `tests/` deny 규칙이 Claude의 쓰기를 막으므로 사람이 직접 적용한다.
+
+## 올리기 마무리에서 한 것
+- 검색 질의 기록(`Query` 6건 · `QueryDailyHits` 7건)을 백업 DB(`..\bakerydemodb.before`)에서 새 테이블(`wagtailsearchpromotions_*`)로 같은 id로 옮겼다 — Wagtail 6.0부터 이관 마이그레이션(`searchpromotions.0004_copy_queries`)이 빈 동작이라 2.x에서 한 번에 올리면 0건이 된다(5.x를 거친 프로젝트만 복사됨). 페이지·이미지는 영향 없음. 통계 성격의 데이터지만 「DB 데이터 그대로」를 지키려고 옮겼다. 마이그레이션이 아니라 DB에 직접 한 일이므로 다른 DB에 올릴 때는 다시 해야 한다.
+- `runtime.txt`를 `python-3.12.16`으로 — 배포용 Python 판 표기를 목표에 맞췄다.
+- 하지 않은 것: `settings/production.py`의 Elasticsearch5 백엔드(8.1에서 없어짐)와 `requirements/production.txt`는 운영 설정이라 범위 밖으로 남겼다. 운영에 올리려면 따로 정해야 한다. 관리 화면(`/admin/`)과 `wagtail-modeladmin` 메뉴는 열어 보지 않았다.
+- 새 판의 `WAGTAILADMIN_BASE_URL` 미설정 경고(`wagtailadmin.W003`)는 남겼다 — 관리 화면 알림 메일 링크용이라 기능에 영향이 없다.
