@@ -1,0 +1,33 @@
+{
+  "language": "korean",
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Bash(git status*)", "PowerShell(git status*)",
+      "Bash(git diff*)", "PowerShell(git diff*)",
+      "Bash(git log*)", "PowerShell(git log*)",
+      "Bash(git show*)", "PowerShell(git show*)",
+      "Bash(git tag)", "PowerShell(git tag)",
+      "Bash(.venv*/Scripts/python.exe manage.py test*)", "PowerShell(.\\.venv*\\Scripts\\python.exe manage.py test*)",
+      "Bash(.venv*/Scripts/python.exe -Wa manage.py test*)", "PowerShell(.\\.venv*\\Scripts\\python.exe -Wa manage.py test*)",
+      "Bash(.venv*/Scripts/python.exe manage.py check*)", "PowerShell(.\\.venv*\\Scripts\\python.exe manage.py check*)",
+      "Bash(.venv*/Scripts/python.exe manage.py makemigrations --check --dry-run*)", "PowerShell(.\\.venv*\\Scripts\\python.exe manage.py makemigrations --check --dry-run*)",
+      "Bash(.venv*/Scripts/python.exe -m pip show*)", "PowerShell(.\\.venv*\\Scripts\\python.exe -m pip show*)",
+      "Edit(notes/**)", "Write(notes/**)"
+    ],
+    "ask": [
+      "Bash(*pip install*)", "PowerShell(*pip install*)",
+      "Bash(*kituv.py*)", "PowerShell(*kituv.py*)",
+      "Bash(*-m venv*)", "PowerShell(*-m venv*)",
+      "Edit(requirements/**)", "Write(requirements/**)",
+      "Edit(.claude/**)", "Write(.claude/**)"
+    ],
+    "deny": [
+      "Bash(git commit*)", "PowerShell(git commit*)",
+      "Bash(git tag *)", "PowerShell(git tag *)",
+      "Bash(git push*)", "PowerShell(git push*)",
+      "Bash(git reset --hard*)", "PowerShell(git reset --hard*)",
+      "Bash(git clean*)", "PowerShell(git clean*)"
+    ]
+  }
+}
